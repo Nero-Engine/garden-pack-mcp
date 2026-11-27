@@ -1,8 +1,6 @@
 # Garden Pack
 
-[![Garden Pack MCP connector](https://glama.ai/mcp/connectors/io.github.Nero-Engine/garden-pack/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Nero-Engine/garden-pack)
-
-Free tools a UK gardener's or landscaper's AI assistant uses on the job: garden job quotes (mowing, hedges, weeding, leaves, lawn care) with green waste, yearly maintenance contracts priced a visit, a year and a month, landscaping materials and quotes for patios, turf, gravel, fences and decking, and UK garden law checks on nesting birds, protected trees, weedkiller, waste and planning.
+Free tools, with live UK planning, bat and waste carrier register lookups, that a UK gardener's or landscaper's AI assistant uses on the job: garden job quotes (mowing, hedges, weeding, leaves, lawn care) with green waste, yearly maintenance contracts priced a visit, a year and a month, landscaping materials and quotes for patios, turf, gravel, fences and decking, and UK garden law checks on nesting birds, protected trees, weedkiller, waste and planning.
 
 **Endpoint:** `https://garden-pack.nerolabs.workers.dev/mcp` (MCP, Streamable HTTP)
 **Sign-in:** None. No account, no key and no sign-in: add the address and use it.
@@ -20,6 +18,8 @@ Free tools a UK gardener's or landscaper's AI assistant uses on the job: garden 
 | `landscape_materials` | Landscaping materials: slabs, MOT, turf, gravel, fences, decking. Works out the materials for landscaping projects: patio slabs with 5% for cuts, MOT Type 1 tonnes for a 100 mm base, sharp sand and cement bags for a 40 mm mortar bed, jointing tubs; turf rolls and topsoil tonnes; gravel tonnes and bulk bags with membrane; ... |
 | `landscaping_quote` | Landscaping quote: patio, turf, gravel, fence, decking. Prices a landscaping job: labour in person hours per m2 or panel (patio 1.8, turf 0.25, gravel 0.3, fence 1.5, decking 1.6), days on site for the crew, materials from the same take off at trade cost plus markup, the skip, minimum charge, margin and VAT, wit... |
 | `garden_rules_check` | UK garden law check: birds, trees, weedkiller, waste, planning. Before a garden job, returns a verdict (allowed, allowed_with_conditions, permission_needed, not_allowed or check_first) for that topic and nation, with the conditions and the law: nesting birds and farm hedgerow cutting dates, Tree Preservation Orders and ... |
+| `garden_site_check` | Live planning constraints and bat records for a garden postcode. Looks up, live from official open data, what applies at the customer's postcode before tree, hedge, boundary, paving or digging work: Tree Preservation Order areas and single protected trees, conservation areas, listed buildings, Article 4 directions, sched... |
+| `waste_carrier_check` | Live check of the Environment Agency waste carrier register. Searches the Environment Agency public register of waste carriers, brokers and dealers (England) live, by registration number (for example CBDU123456) or business name with an optional postcode. |
 | `trade_profile` | Check the gardener's or landscaper's business details. Checks the business's own details (Nero Trade Profile v1: trading name, Companies House number, trade body or scheme and number such as the British Association of Landscape Industries or the Association of Professional Landscapers, postcode, contact, Nero W... |
 
 Every tool carries a plain title and the read-only, destructive and open-world hints, so your AI app can ask before anything that changes data.
@@ -36,8 +36,6 @@ The server also serves ready playbooks over the MCP Skills extension (`skills/li
 - **Claude (web or desktop):** Settings, Connectors, Add custom connector, paste the endpoint.
 - **ChatGPT:** Settings, Apps and connectors, Advanced settings, switch on Developer mode, then Create, paste the endpoint, No authentication.
 - **Claude Code:** `claude mcp add --transport http garden-pack https://garden-pack.nerolabs.workers.dev/mcp`
-- **Cline:** add `"garden-pack": { "type": "streamableHttp", "url": "https://garden-pack.nerolabs.workers.dev/mcp" }` under `mcpServers` in cline_mcp_settings.json (see llms-install.md).
-- **Gemini CLI:** `gemini extensions install https://github.com/Nero-Engine/garden-pack-mcp`
 - **Cursor, VS Code, Windsurf and others:**
 
 ```json
@@ -48,7 +46,7 @@ The server also serves ready playbooks over the MCP Skills extension (`skills/li
 
 - "Price cutting a 20 metre hedge, 2 metres high, both sides and the top."
 - "Quote fortnightly maintenance for a 200 m2 lawn and 40 m2 of beds."
-- "What materials do I need for a 20 m2 patio?"
+- "Is there a tree preservation order or conservation area at SL6 1LT before I cut this hedge?"
 
 ## Good to know
 
