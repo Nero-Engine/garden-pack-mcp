@@ -1,5 +1,7 @@
 # Garden Pack
 
+[![Garden Pack MCP connector](https://glama.ai/mcp/connectors/io.github.Nero-Engine/garden-pack/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Nero-Engine/garden-pack)
+
 Free tools a UK gardener's or landscaper's AI assistant uses on the job: garden job quotes (mowing, hedges, weeding, leaves, lawn care) with green waste, yearly maintenance contracts priced a visit, a year and a month, landscaping materials and quotes for patios, turf, gravel, fences and decking, and UK garden law checks on nesting birds, protected trees, weedkiller, waste and planning.
 
 **Endpoint:** `https://garden-pack.nerolabs.workers.dev/mcp` (MCP, Streamable HTTP)
