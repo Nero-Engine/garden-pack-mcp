@@ -1,0 +1,12 @@
+{
+  "name": "garden-pack",
+  "version": "1.0.0",
+  "description": "Garden Pack",
+  "mcpServers": {
+    "garden-pack": {
+      "httpUrl": "https://garden-pack.nerolabs.workers.dev/mcp",
+      "timeout": 30000
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
