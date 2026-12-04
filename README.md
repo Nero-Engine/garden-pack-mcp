@@ -1,5 +1,7 @@
 # Garden Pack
 
+[![Garden Pack MCP connector](https://glama.ai/mcp/connectors/io.github.Nero-Engine/garden-pack/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Nero-Engine/garden-pack)
+
 Free tools, with live UK planning, bat and waste carrier register lookups, that a UK gardener's or landscaper's AI assistant uses on the job: garden job quotes (mowing, hedges, weeding, leaves, lawn care) with green waste, yearly maintenance contracts priced a visit, a year and a month, landscaping materials and quotes for patios, turf, gravel, fences and decking, and UK garden law checks on nesting birds, protected trees, weedkiller, waste and planning.
 
 **Endpoint:** `https://garden-pack.nerolabs.workers.dev/mcp` (MCP, Streamable HTTP)
@@ -36,6 +38,8 @@ The server also serves ready playbooks over the MCP Skills extension (`skills/li
 - **Claude (web or desktop):** Settings, Connectors, Add custom connector, paste the endpoint.
 - **ChatGPT:** Settings, Apps and connectors, Advanced settings, switch on Developer mode, then Create, paste the endpoint, No authentication.
 - **Claude Code:** `claude mcp add --transport http garden-pack https://garden-pack.nerolabs.workers.dev/mcp`
+- **Cline:** add `"garden-pack": { "type": "streamableHttp", "url": "https://garden-pack.nerolabs.workers.dev/mcp" }` under `mcpServers` in cline_mcp_settings.json (see llms-install.md).
+- **Gemini CLI:** `gemini extensions install https://github.com/Nero-Engine/garden-pack-mcp`
 - **Cursor, VS Code, Windsurf and others:**
 
 ```json
